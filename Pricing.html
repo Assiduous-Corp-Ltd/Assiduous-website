@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing — Assiduous</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, calm, finance-grade — same voice as the rest of the site
+   IDEA: a term sheet — three columns, same headings, read straight across
+   PICTURE: the three plan cards themselves, NeoSponsor as the deep burgundy card
+   COLOUR and TYPE: site palette (ink #111318, burgundy #5C1622/#1E0A0E, red #C42D3C, olive #7D7146), Manrope
+   LAYOUT: dark hero + cards band, light comparison, journey map, FAQ, CTA, footer */
+@font-face{font-family:Manrope;font-weight:200 800;font-display:swap;src:url('assets/fonts/manrope.woff2') format('woff2')}
+*{box-sizing:border-box}
+body{margin:0;background:#111318;font-family:Manrope,system-ui,sans-serif;color:#111318;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:#C42D3C}a:hover{color:#A82432}
+.btn-p{transition:background .2s}.btn-p:hover{background:#685E3A !important;color:#fff !important}
+.btn-s{transition:background .2s}.btn-s:hover{background:#7D7146 !important;border-color:#7D7146 !important;color:#fff !important}
+.btn-sd{transition:background .2s}.btn-sd:hover{background:rgba(17,19,24,.06) !important}
+.lnk span{display:inline-block;transition:transform .3s}.lnk:hover span{transform:translateX(4px)}
+.navl:hover{color:#fff !important}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:block !important}
+.ddi:hover{background:#F3F3F4 !important}
+.flink:hover{color:#fff !important}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #F2B8BF;outline-offset:2px}
+
+/* plan cards */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;border-radius:6px;padding:32px 30px 28px;color:#fff;background:rgba(255,255,255,.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 18px 50px -12px rgba(0,0,0,.45)}
+.plan.ap{background:rgba(255,255,255,.10);box-shadow:inset 0 0 0 1px rgba(201,178,106,.55),inset 0 1px 0 rgba(255,255,255,.3),0 24px 60px -16px rgba(0,0,0,.6)}
+.plan.ns{background:radial-gradient(60% 50% at 85% 105%,rgba(233,71,90,.4),transparent 60%),linear-gradient(160deg,#5C1622,#1E0A0E);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 24px 60px -16px rgba(30,10,14,.8)}
+.badge{position:absolute;top:-12px;left:30px;background:#7D7146;color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em;padding:5px 10px;border-radius:6px;box-shadow:0 4px 12px rgba(125,113,70,.45)}
+.pname{margin:0;font-size:22px;font-weight:700;letter-spacing:-.01em}
+.pname span{color:rgba(255,255,255,.55);font-weight:600}
+.ns .pname span{color:#F2B8BF}.ap .pname span{color:#C9B26A}
+.from{display:block;margin-top:18px;font-size:13px;color:rgba(255,255,255,.6)}
+.price{display:flex;align-items:baseline;gap:8px;margin-top:2px;white-space:nowrap}
+.price b{font-size:clamp(40px,4vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.price small{font-size:14px;color:rgba(255,255,255,.6)}
+.cta{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;min-height:44px;margin-top:22px;padding:11px 22px;border-radius:6px;font-size:15px;font-weight:700;text-decoration:none;color:#fff}
+.cta.g{background:rgba(255,255,255,.14)}.cta.g:hover{background:rgba(255,255,255,.22);color:#fff}
+.cta.o{background:#7D7146;box-shadow:0 4px 12px rgba(125,113,70,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.cta.k{border:1px solid rgba(242,184,191,.6);color:#fff}.cta.k:hover{background:rgba(242,184,191,.14);color:#fff}
+.who{margin:26px 0 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);font-size:15px;font-weight:700;line-height:1.45}
+.desc{margin:10px 0 0;font-size:14px;line-height:1.6;color:rgba(255,255,255,.72)}
+.grp{margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12)}
+.grp h4{margin:0 0 8px;font-size:14px;font-weight:700}
+.grp ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.grp li{position:relative;padding-left:16px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.78)}
+.grp li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:1px;background:#C42D3C}
+.ns .grp li::before{background:#F2B8BF}.ap .grp li::before{background:#C9B26A}
+.grp li.plus{color:#fff;font-weight:600}
+.grp li.no{color:rgba(255,255,255,.4)}.grp li.no::before{background:rgba(255,255,255,.25)}
+
+/* comparison */
+.cmp{border-radius:6px;background:#fff;box-shadow:0 18px 50px -20px rgba(17,19,24,.3);overflow:hidden}
+.cmp-scroll{overflow-x:auto}
+.cmp-in{min-width:640px}
+.row{display:grid;grid-template-columns:minmax(0,2.2fr) repeat(3,minmax(0,1fr));align-items:center;border-top:1px solid rgba(17,19,24,.08)}
+.row>div{padding:14px 18px;font-size:15px;line-height:1.45}
+.row>div:not(:first-child){text-align:center}
+.row.hd{border-top:0;background:#111318;color:#fff;position:sticky;top:0;z-index:2}
+.row.hd>div{font-weight:700;padding:18px}
+.row.hd small{display:block;font-size:12px;font-weight:500;color:rgba(255,255,255,.6);margin-top:2px;white-space:nowrap}
+.row.hd .c2{color:#C9B26A}.row.hd .c3{color:#F2B8BF}
+.cmp details>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:14px 18px;background:#F3F3F4;border-top:1px solid rgba(17,19,24,.08);font-size:15px;font-weight:700}
+.cmp details>summary::-webkit-details-marker{display:none}
+.cmp details>summary svg{transition:transform .2s}
+.cmp details[open]>summary svg{transform:rotate(180deg)}
+.yes{color:#C42D3C}.nope{color:rgba(17,19,24,.3)}
+.row .c3bg{background:rgba(92,22,34,.035)}
+
+/* journey + faq */
+.jgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.jcard{background:#fff;border-radius:6px;padding:26px 24px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 0 rgba(17,19,24,.06),0 18px 40px -24px rgba(17,19,24,.35)}
+.jcard h3{margin:0;font-size:19px;font-weight:700;line-height:1.3}
+.jcard p{margin:0;font-size:15px;line-height:1.6;color:rgba(17,19,24,.72);flex-grow:1}
+.chip{align-self:flex-start;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;text-decoration:none}
+.faq details{border-top:1px solid rgba(17,19,24,.12)}
+.faq details:last-child{border-bottom:1px solid rgba(17,19,24,.12)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:56px;padding:18px 0;font-size:18px;font-weight:700}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{flex-shrink:0;transition:transform .2s}
+.faq details[open] summary svg{transform:rotate(45deg)}
+.faq p{margin:0 0 22px;max-width:760px;font-size:16px;line-height:1.65;color:rgba(17,19,24,.75)}
+
+@media (max-width:1000px){.plans{grid-template-columns:minmax(0,1fr);max-width:560px;margin-inline:auto}.jgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.jgrid{grid-template-columns:minmax(0,1fr)}.plan{padding:28px 22px 24px}.badge{left:22px}}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+<div style="font-family:Manrope,system-ui,sans-serif;color:#111318;background:#F3F3F4;">
+
+<!-- Hero + plans (dark) -->
+<div style="position:relative;color:#fff;background:radial-gradient(70% 40% at 50% 8%,rgba(233,71,90,.16),transparent 70%),radial-gradient(60% 50% at 85% 75%,rgba(233,71,90,.12),transparent 60%),linear-gradient(180deg,#2A1218 0%,#1A0E11 35%,#111318 100%);">
+
+<!-- Header -->
+<div style="font-family: Manrope, system-ui, sans-serif; color: #fff; background: #2A2B2E;">
+<div style="padding: 14px 42px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px;">
+<a href="index.html" aria-label="Assiduous home" style="display: flex; align-items: center; text-decoration: none;">
+<img src="assets/logo-white.png" alt="Assiduous — The Corporate Finance Autopilot®" style="display: block; height: 50px; width: auto;">
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; margin-left: auto;">
+<a href="index.html" class="navl" style="display: inline-flex; align-items: center; padding: 9px 16px; font-size: 14px; font-weight: 600; color: rgba(255,255,255,.85); text-decoration: none;">Platform</a>
+<div class="dd" style="position: relative;"><a href="Autopilot.html" class="navl" style="display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; font-size: 14px; font-weight: 600; color: rgba(255,255,255,.85); text-decoration: none;">Solutions</a><div class="dd-menu" style="display: none; position: absolute; top: 100%; left: 0; padding-top: 10px; z-index: 60;"><div style="display: flex; gap: 10px; width: 600px; padding: 10px; border-radius: 6px; background: #fff; box-shadow: 0 24px 60px -16px rgba(0,0,0,.45);"><div style="flex: 1 1 auto; display: flex; flex-direction: column;"><a href="Autopilot.html" class="ddi" style="display: block; padding: 10px 12px; border-radius: 6px; text-decoration: none; color: #111318;"><b style="display: block; font-size: 15px; font-weight: 700;">Autopilot</b><span style="display: block; font-size: 13px; line-height: 1.45; color: rgba(17,19,24,.7); margin-top: 2px;">Capital readiness and corporate finance workflows for growing SMEs</span></a><a href="NeoSponsor.html" class="ddi" style="display: block; padding: 10px 12px; border-radius: 6px; text-decoration: none; color: #111318;"><b style="display: block; font-size: 15px; font-weight: 700;">NeoSponsor</b><span style="display: block; font-size: 13px; line-height: 1.45; color: rgba(17,19,24,.7); margin-top: 2px;">Listing readiness for companies on the path to public markets</span></a><a href="Pricing.html" class="ddi" style="display: block; padding: 10px 12px; border-radius: 6px; text-decoration: none; color: #111318;"><b style="display: block; font-size: 15px; font-weight: 700;">Compare plans</b><span style="display: block; font-size: 13px; line-height: 1.45; color: rgba(17,19,24,.7); margin-top: 2px;">See which plan fits your stage</span></a></div><div style="flex: 0 0 220px; padding: 18px; border-radius: 6px; display: flex; flex-direction: column; gap: 8px; color: #fff; background: linear-gradient(160deg, #5C1622, #1E0A0E);"><b style="font-size: 15px; line-height: 1.35;">Not sure which fits?</b><span style="font-size: 13px; line-height: 1.5; color: rgba(255,255,255,.78);">Tell us where your company is today. We’ll point you to Autopilot, NeoSponsor or both.</span><a href="Contact.html" class="lnk" style="margin-top: auto; font-size: 13px; font-weight: 700; color: #F2B8BF; text-decoration: none;">Talk to our team <span>→</span></a></div></div></div></div>
+<a href="Investors.html" class="navl" style="display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; font-size: 14px; font-weight: 600; color: rgba(255,255,255,.85); text-decoration: none;">Investors</a>
+<div class="dd" style="position: relative;"><a href="About.html" class="navl" style="display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; font-size: 14px; font-weight: 600; color: rgba(255,255,255,.85); text-decoration: none;">Company</a><div class="dd-menu" style="display: none; position: absolute; top: 100%; left: 0; padding-top: 10px; z-index: 60;"><div style="display: flex; gap: 10px; width: 600px; padding: 10px; border-radius: 6px; background: #fff; box-shadow: 0 24px 60px -16px rgba(0,0,0,.45);"><div style="flex: 1 1 auto; display: flex; flex-direction: column;"><a href="About.html" class="ddi" style="display: block; padding: 10px 12px; border-radius: 6px; text-decoration: none; color: #111318;"><b style="display: block; font-size: 15px; font-weight: 700;">About Assiduous</b><span style="display: block; font-size: 13px; line-height: 1.45; color: rgba(17,19,24,.7); margin-top: 2px;">Our mission to open capital markets to growing SMEs</span></a><a href="About.html" class="ddi" style="display: block; padding: 10px 12px; border-radius: 6px; text-decoration: none; color: #111318;"><b style="display: block; font-size: 15px; font-weight: 700;">Leadership</b><span style="display: block; font-size: 13px; line-height: 1.45; color: rgba(17,19,24,.7); margin-top: 2px;">Meet the team behind Assiduous</span></a><a href="Careers.html" class="ddi" style="display: block; padding: 10px 12px; border-radius: 6px; text-decoration: none; color: #111318;"><b style="display: block; font-size: 15px; font-weight: 700;">Careers</b><span style="display: block; font-size: 13px; line-height: 1.45; color: rgba(17,19,24,.7); margin-top: 2px;">Help build the corporate finance autopilot</span></a><a href="Insights.html" class="ddi" style="display: block; padding: 10px 12px; border-radius: 6px; text-decoration: none; color: #111318;"><b style="display: block; font-size: 15px; font-weight: 700;">Insights</b><span style="display: block; font-size: 13px; line-height: 1.45; color: rgba(17,19,24,.7); margin-top: 2px;">Guidance and news from the Assiduous team</span></a><a href="Contact.html" class="ddi" style="display: block; padding: 10px 12px; border-radius: 6px; text-decoration: none; color: #111318;"><b style="display: block; font-size: 15px; font-weight: 700;">Contact</b><span style="display: block; font-size: 13px; line-height: 1.45; color: rgba(17,19,24,.7); margin-top: 2px;">Talk to our team in Dublin</span></a></div><div style="flex: 0 0 220px; padding: 18px; border-radius: 6px; display: flex; flex-direction: column; gap: 8px; color: #fff; background: linear-gradient(160deg, #5C1622, #1E0A0E);"><span style="align-self: flex-start; background: #FF4B4B; color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px; border-radius: 6px;">New</span><b style="font-size: 15px; line-height: 1.35;">Assiduous launches as the world’s first NeoSponsor</b><span style="font-size: 13px; line-height: 1.5; color: rgba(255,255,255,.78);">One platform for governance, cap tables, disclosures and investor relations, built for SMEs on the path to listing.</span><a href="Post-Senus-Launch.html" class="lnk" style="margin-top: auto; font-size: 13px; font-weight: 700; color: #F2B8BF; text-decoration: none;">Read the announcement <span>→</span></a></div></div></div></div>
+</nav>
+<div style="margin-left: 8px; display: flex; gap: 10px; align-items: center;">
+<a href="https://app.assiduous.tech/login" class="btn-s" style="font-size: 16px; font-weight: 700; padding: 0 26px; border-radius: 8px; color: #fff; text-decoration: none; border: 0; background: linear-gradient(135deg, rgba(255,255,255,.22), rgba(255,255,255,.06)); -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6); box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 1px rgba(255,255,255,.15), inset 0 0 0 1px rgba(255,255,255,.18), 0 10px 30px -12px rgba(0,0,0,.5); min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center;">Login</a>
+</div>
+</div>
+</div>
+
+<!-- Hero copy -->
+<div style="max-width:1280px;margin:0 auto;padding:88px 32px 64px;display:flex;flex-direction:column;align-items:center;text-align:center;">
+<div style="display:flex;gap:8px;align-items:center;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.72);"><i style="width:6px;height:6px;border-radius:50%;background:#C42D3C;display:block;"></i><span>Pricing</span></div>
+<h1 style="margin:20px 0 0;max-width:820px;font-size:clamp(38px,5vw,64px);line-height:1.08;font-weight:700;letter-spacing:-.02em;text-wrap:balance;">Program your journey to capital</h1>
+<p style="margin:20px 0 0;max-width:600px;font-size:19px;line-height:1.5;color:rgba(255,255,255,.75);">Pick the plan that matches where your company is today, and upgrade as you grow.</p>
+<p style="margin:28px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-size:13px;font-weight:600;color:rgba(255,255,255,.7);"><span>Backed by Enterprise Ireland</span><span aria-hidden="true">·</span><span>Partnered with Euronext</span><span aria-hidden="true">·</span><span>100+ business owners and stakeholders</span></p>
+</div>
+
+<!-- Plans -->
+<div style="max-width:1280px;margin:0 auto;padding:0 32px 96px;">
+<div class="plans">
+
+<article class="plan">
+<h2 class="pname">Assiduous <span>Base</span></h2>
+<span class="from">From</span>
+<div class="price"><b>€300</b><small>/ month</small></div>
+<a href="RequestDemo.html" class="cta g">Get started</a>
+<p class="who">For founders who want their house in order before they raise</p>
+<p class="desc">One place for your cap table, records and documents. No spreadsheet gymnastics, no version confusion.</p>
+<div class="grp"><h4>Records and ownership</h4><ul><li>Cap table and share register (Canvas)</li><li>Company history and corporate records</li></ul></div>
+<div class="grp"><h4>Data room</h4><ul><li>Secure data room (Drive)</li><li>Role-based access for your team and advisers</li></ul></div>
+<div class="grp"><h4>Reporting and modelling</h4><ul><li>KPI dashboard</li></ul></div>
+<div class="grp"><h4>Investor relations</h4><ul><li class="no">Available on Autopilot</li></ul></div>
+<div class="grp"><h4>Governance and workflows</h4><ul><li class="no">Available on Autopilot</li></ul></div>
+<div class="grp"><h4>Listing and compliance</h4><ul><li class="no">Available on NeoSponsor</li></ul></div>
+<div class="grp"><h4>Support</h4><ul><li>Email</li></ul></div>
+</article>
+
+<article class="plan ap">
+<span class="badge">Most popular</span>
+<h2 class="pname">Assiduous <span>Autopilot</span></h2>
+<span class="from">From</span>
+<div class="price"><b>€1,000</b><small>/ month</small></div>
+<a href="RequestDemo.html" class="cta o btn-p">Book a demo</a>
+<p class="who">For founders who want to be ready to raise, sell or hand over at any time</p>
+<p class="desc">Your corporate finance function runs on schedule, with inputs delegated to your team and advisers.</p>
+<div class="grp"><h4>Records and ownership</h4><ul><li class="plus">Everything in Base, plus</li><li>Funding round and dilution scenarios</li></ul></div>
+<div class="grp"><h4>Data room</h4><ul><li>Transaction-ready data room with activity log</li></ul></div>
+<div class="grp"><h4>Reporting and modelling</h4><ul><li>Financial model with base, upside and downside cases</li><li>Investment case and deck workspace</li></ul></div>
+<div class="grp"><h4>Investor relations</h4><ul><li>IR CRM and live funding pipeline</li><li>Scheduled investor updates</li></ul></div>
+<div class="grp"><h4>Governance and workflows</h4><ul><li>Exchange workflows with SID prompts</li><li>Delegated inputs from function leads and advisers</li></ul></div>
+<div class="grp"><h4>Listing and compliance</h4><ul><li>End-to-end transaction admin</li></ul></div>
+<div class="grp"><h4>Support</h4><ul><li>Email</li><li>Personal onboarding</li></ul></div>
+</article>
+
+<article class="plan ns">
+<h2 class="pname">Assiduous <span>NeoSponsor</span></h2>
+<span class="from">From</span>
+<div class="price"><b>€5,000</b><small>/ month</small></div>
+<a href="Contact.html" class="cta k">Talk to our team</a>
+<p class="who">For founders ready to take their company public early in its lifecycle</p>
+<p class="desc">The visibility of a listed company, without the cost and complexity of a traditional listing on Euronext Access Dublin.</p>
+<div class="grp"><h4>Records and ownership</h4><ul><li class="plus">Everything in Autopilot, plus</li><li>Listing-ready register and shareholder communications</li></ul></div>
+<div class="grp"><h4>Data room</h4><ul><li>Disclosure-ready data room for public markets</li></ul></div>
+<div class="grp"><h4>Reporting and modelling</h4><ul><li>Public company reporting cycle: interim and annual results</li></ul></div>
+<div class="grp"><h4>Investor relations</h4><ul><li>Investor relations website</li><li>Corporate calendar and regulatory news</li></ul></div>
+<div class="grp"><h4>Governance and workflows</h4><ul><li>BoardRoom: board packs, agendas and governance cycle</li></ul></div>
+<div class="grp"><h4>Listing and compliance</h4><ul><li>NeoSponsor listing readiness</li><li>Compliance and regulatory system of record</li></ul></div>
+<div class="grp"><h4>Support</h4><ul><li>Dedicated NeoSponsor team</li><li>Priority support</li></ul></div>
+</article>
+
+</div>
+<p style="margin:28px 0 0;text-align:center;font-size:13px;color:rgba(255,255,255,.6);">All prices are starting prices per month and exclude VAT. Annual billing available.</p>
+</div>
+</div>
+
+<!-- Comparison -->
+<div id="compare" style="background:#F3F3F4;">
+<div style="max-width:1120px;margin:0 auto;padding:104px 32px;">
+<h2 style="margin:0;text-align:center;font-size:clamp(30px,3.4vw,44px);line-height:1.12;font-weight:700;letter-spacing:-.02em;">How do Base, Autopilot and NeoSponsor differ?</h2>
+<p style="margin:16px auto 0;max-width:620px;text-align:center;font-size:18px;line-height:1.5;color:rgba(17,19,24,.72);">Open each section for a detailed breakdown of what you get.</p>
+<div class="cmp" style="margin-top:48px;">
+<div class="cmp-scroll"><div class="cmp-in" id="cmp"></div></div>
+</div>
+</div>
+</div>
+
+<!-- Journey mapping -->
+<div style="background:#fff;">
+<div style="max-width:1280px;margin:0 auto;padding:104px 32px;">
+<h2 style="margin:0;text-align:center;font-size:clamp(30px,3.4vw,44px);line-height:1.12;font-weight:700;letter-spacing:-.02em;">Not sure which fits?</h2>
+<p style="margin:16px auto 0;max-width:640px;text-align:center;font-size:18px;line-height:1.5;color:rgba(17,19,24,.72);">Start from where you are in your journey.</p>
+<div class="jgrid" style="margin-top:48px;" id="jgrid"></div>
+</div>
+</div>
+
+<!-- FAQ -->
+<div style="background:#F3F3F4;">
+<div class="faq" style="max-width:880px;margin:0 auto;padding:104px 32px;">
+<h2 style="margin:0 0 32px;font-size:clamp(30px,3.4vw,44px);line-height:1.12;font-weight:700;letter-spacing:-.02em;">Frequently asked questions</h2>
+<div id="faq"></div>
+</div>
+</div>
+
+<!-- CTA -->
+<div style="background:#fff;">
+<div style="max-width:1280px;margin:0 auto;padding:104px 32px;display:flex;flex-direction:column;align-items:center;text-align:center;">
+<h2 style="margin:0;max-width:820px;font-size:clamp(32px,4vw,52px);line-height:1.1;font-weight:700;letter-spacing:-.02em;text-wrap:balance;">Find the right plan for your company</h2>
+<p style="margin:18px 0 0;max-width:600px;font-size:19px;line-height:1.5;color:rgba(17,19,24,.75);">Thirty minutes with someone who knows the platform is the fastest way to see what fits.</p>
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:32px;">
+<a href="RequestDemo.html" class="btn-p" style="font-size:16px;font-weight:700;padding:14px 26px;border-radius:6px;color:#fff;background:#7D7146;text-decoration:none;box-shadow:0 4px 12px rgba(125,113,70,.45),inset 0 1px 0 rgba(255,255,255,.35);">Book a demo</a>
+<a href="Contact.html" class="btn-sd" style="font-size:16px;font-weight:600;padding:14px 26px;border-radius:6px;color:#111318;text-decoration:none;border:1px solid rgba(17,19,24,.4);">Talk to our team</a>
+</div>
+</div>
+</div>
+
+<!-- Footer -->
+<footer style="font-family:Manrope,system-ui,sans-serif;color:#fff;background:linear-gradient(180deg,#1E0A0E 0%,#111318 100%);">
+<div style="max-width:1280px;margin:0 auto;padding:80px 32px 40px;">
+<div style="display:flex;flex-wrap:wrap;gap:48px;justify-content:space-between;">
+<div style="flex:1 1 320px;max-width:420px;">
+<a href="index.html" style="color:#fff;text-decoration:none;font-weight:800;font-size:24px;letter-spacing:.01em;">Assiduous</a>
+<p style="margin:16px 0 0;font-size:20px;line-height:1.4;font-weight:600;">The corporate finance engine for high conviction business owners.</p>
+<div style="margin-top:24px;"><a href="RequestDemo.html" class="btn-p" style="display:inline-block;font-size:15px;font-weight:700;padding:12px 22px;border-radius:6px;color:#fff;background:#7D7146;text-decoration:none;box-shadow:0 4px 12px rgba(125,113,70,.45),inset 0 1px 0 rgba(255,255,255,.35);">Book a demo</a></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:48px 72px;">
+<div style="display:flex;flex-direction:column;gap:12px;"><p style="margin:0 0 4px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#F2B8BF;">Solutions</p><a href="Autopilot.html" class="flink" style="color:rgba(255,255,255,.8);text-decoration:none;font-size:15px;">Autopilot</a><a href="NeoSponsor.html" class="flink" style="color:rgba(255,255,255,.8);text-decoration:none;font-size:15px;">NeoSponsor</a><a href="Investors.html" class="flink" style="color:rgba(255,255,255,.8);text-decoration:none;font-size:15px;">For Investors</a></div>
+<div style="display:flex;flex-direction:column;gap:12px;"><p style="margin:0 0 4px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#F2B8BF;">Company</p><a href="About.html" class="flink" style="color:rgba(255,255,255,.8);text-decoration:none;font-size:15px;">About</a><a href="About.html" class="flink" style="color:rgba(255,255,255,.8);text-decoration:none;font-size:15px;">Leadership</a><a href="Careers.html" class="flink" style="color:rgba(255,255,255,.8);text-decoration:none;font-size:15px;">Careers</a><a href="Contact.html" class="flink" style="color:rgba(255,255,255,.8);text-decoration:none;font-size:15px;">Contact</a></div>
+<div style="display:flex;flex-direction:column;gap:12px;"><p style="margin:0 0 4px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#F2B8BF;">Legal</p><a href="Privacy.html" class="flink" style="color:rgba(255,255,255,.8);text-decoration:none;font-size:15px;">Privacy Policy</a><a href="Cookies.html" class="flink" style="color:rgba(255,255,255,.8);text-decoration:none;font-size:15px;">Cookies Policy</a></div>
+</div>
+</div>
+<div style="margin-top:64px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;font-size:13px;color:rgba(255,255,255,.68);">
+<span>© 2026 Assiduous Corp Limited. All rights reserved.</span>
+<span>Backed by Enterprise Ireland · Partnered with Euronext Group</span>
+<a href="https://www.linkedin.com/company/assiduous/home/" class="flink" style="color:rgba(255,255,255,.8);text-decoration:none;font-weight:600;">LinkedIn</a>
+</div>
+<p style="margin:20px 0 0;font-size:12px;line-height:1.6;color:rgba(255,255,255,.6);">Assiduous Corp Limited is a private company limited by shares, registered in Ireland under company number 718491. Office: NovaUCD, Belfield Innovation Park, Dublin.</p>
+</div>
+</footer>
+</div>
+
+<script>
+{
+const Y='<svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Included" role="img"><path d="M3 8.5l3 3 7-7"/></svg>';
+const N='<span aria-label="Not included">—</span>';
+const cell=v=>v===1?'<span class="yes">'+Y+'</span>':v===0?'<span class="nope">'+N+'</span>':v;
+const groups=[
+ ['Records and ownership',[['Cap table and share register (Canvas)',1,1,1],['Company history and corporate records',1,1,1],['Funding round and dilution scenarios',0,1,1],['Listing-ready register and shareholder communications',0,0,1]]],
+ ['Data room',[['Secure data room (Drive)',1,1,1],['Role-based access',1,1,1],['Activity log',0,1,1],['Disclosure-ready for public markets',0,0,1]]],
+ ['Reporting and modelling',[['KPI dashboard',1,1,1],['Financial model with base, upside and downside cases',0,1,1],['Investment case and deck workspace',0,1,1],['Interim and annual results cycle',0,0,1]]],
+ ['Investor relations',[['IR CRM and live funding pipeline',0,1,1],['Scheduled investor updates',0,1,1],['Investor relations website',0,0,1],['Corporate calendar and regulatory news',0,0,1]]],
+ ['Governance and workflows',[['Exchange workflows with SID prompts',0,1,1],['Delegated inputs from function leads and advisers',0,1,1],['BoardRoom: board packs, agendas and governance cycle',0,0,1]]],
+ ['Listing and compliance',[['End-to-end transaction admin',0,1,1],['NeoSponsor listing readiness',0,0,1],['Compliance and regulatory system of record',0,0,1]]],
+ ['Support',[['Email',1,1,1],['Personal onboarding',0,1,1],['Dedicated NeoSponsor team and priority support',0,0,1]]]
+];
+const chev='<svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg>';
+document.getElementById('cmp').innerHTML=
+ '<div class="row hd"><div>Plans</div><div>Base<small>from €300 / month</small></div><div class="c2">Autopilot<small>from €1,000 / month</small></div><div class="c3">NeoSponsor<small>from €5,000 / month</small></div></div>'+
+ groups.map((g,i)=>'<details'+(i<2?' open':'')+'><summary>'+g[0]+chev+'</summary>'+
+  g[1].map(r=>'<div class="row"><div>'+r[0]+'</div><div>'+cell(r[1])+'</div><div>'+cell(r[2])+'</div><div class="c3bg">'+cell(r[3])+'</div></div>').join('')+'</details>').join('');
+
+const plans={a:['Autopilot','Autopilot.html','#7D7146','rgba(125,113,70,.12)'],n:['NeoSponsor','NeoSponsor.html','#5C1622','rgba(92,22,34,.10)'],b:['Base','#compare','#111318','rgba(17,19,24,.07)']};
+const journeys=[
+ ['Capitalise your business','Raise only what you need, when you need it, and bring investors with you.','a'],
+ ['List your business','Get the visibility of a listed company without the cost and complexity of a traditional listing.','n'],
+ ['Succession ready','Hand over a business that runs without you, with records and ownership in order.','a'],
+ ['Exit ready','Go into a sale with your data room, cap table and reporting history already complete.','a']
+];
+document.getElementById('jgrid').innerHTML=journeys.map(j=>{const p=plans[j[2]];return '<div class="jcard"><h3>'+j[0]+'</h3><p>'+j[1]+'</p><a class="chip" href="'+p[1]+'" style="color:'+p[2]+';background:'+p[3]+'">Recommended: '+p[0]+' →</a></div>'}).join('');
+
+const plus='<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#C42D3C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>';
+const faqs=[
+ ['Can I move between plans?','Yes. Most companies start on Base or Autopilot and move up as they approach a raise, a sale or a listing. Your records, data room and history come with you.'],
+ ['What does “from” mean in the prices?','The prices shown are starting prices per month, excluding VAT. Your price depends on the size and structure of your company. We confirm it with you after a short call.'],
+ ['Can my advisers, board and executive team use Assiduous?','Yes. Assiduous is built for multiple users, with role-based access, so each person sees and does only what their role needs.'],
+ ['What does NeoSponsor cost on top of listing fees?','NeoSponsor covers the Assiduous platform and team that prepare you for and support you through a listing on Euronext Access Dublin. Fees charged by the exchange and by other providers, such as auditors and lawyers, are separate.'],
+ ['Is there a setup or onboarding fee?','Talk to our team about onboarding for your company. Autopilot and NeoSponsor include personal onboarding.'],
+ ['Is annual billing available?','Yes. Ask our team about annual billing when you book your demo.']
+];
+document.getElementById('faq').innerHTML=faqs.map(f=>'<details><summary>'+f[0]+plus+'</summary><p>'+f[1]+'</p></details>').join('');
+}
+</script>
+<!-- Mega menus -->
+<style>
+nav[aria-label=Main] .dd .dd-menu{display:none !important}
+.mm{position:absolute;left:0;right:0;top:100%;z-index:30;background:#fff;color:#111318;border-top:1px solid rgba(17,19,24,.08);box-shadow:0 30px 60px -30px rgba(0,0,0,.5);opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .22s ease,transform .22s ease}
+.mm.on{opacity:1;transform:none;pointer-events:auto}
+.mm-in{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:48px;padding:28px 42px 36px}
+.mm-ov{display:flex;flex-direction:column;gap:14px;padding:22px 22px 20px;border-radius:8px;background:#F3F3F4;min-height:220px}
+.mm-ov b{font-size:16px;font-weight:700}
+.mm-ov p{margin:0;font-size:14px;line-height:1.6;color:rgba(17,19,24,.7)}
+.mm-ov a{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#111318;text-decoration:none}
+.mm-ov a:hover{color:#C42D3C}
+.mm-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 32px;align-content:start}
+.mm-items.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mm-i{display:block;padding:12px 14px;border-radius:6px;text-decoration:none;color:#111318;transition:background .15s}
+.mm-i:hover{background:#F3F3F4;color:#111318}
+.mm-i b{display:block;font-size:16px;font-weight:700}
+.mm-i span{display:block;margin-top:6px;font-size:14px;line-height:1.55;color:rgba(17,19,24,.62)}
+.mm-dim{position:fixed;inset:0;z-index:19;background:rgba(10,8,10,.45);opacity:0;pointer-events:none;transition:opacity .22s ease}
+.mm-dim.on{opacity:1;pointer-events:auto}
+nav[aria-label=Main] .navl.open{color:#fff !important;text-decoration:underline;text-underline-offset:6px}
+@media (max-width:900px){.mm-in{grid-template-columns:minmax(0,1fr);gap:20px;padding:20px}.mm-items,.mm-items.two{grid-template-columns:minmax(0,1fr)}.mm-ov{min-height:0}}
+.mm{opacity:1;transform:none;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .45s cubic-bezier(.65,0,.35,1),visibility 0s linear .45s}
+.mm.on{visibility:visible;clip-path:inset(0 0 -90px 0);transition:clip-path .3s cubic-bezier(.3,.75,.25,1),visibility 0s}
+.mm .mm-ov,.mm .mm-i{opacity:0;transform:translateY(-18px);transition:opacity .15s ease,transform .15s ease}
+.mm.on .mm-ov,.mm.on .mm-i{opacity:1;transform:none;transition:opacity .55s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+.mm.on .mm-ov{transition-delay:.1s}
+.mm.on .mm-i:nth-child(1){transition-delay:.14s}.mm.on .mm-i:nth-child(2){transition-delay:.18s}.mm.on .mm-i:nth-child(3){transition-delay:.22s}.mm.on .mm-i:nth-child(4){transition-delay:.26s}.mm.on .mm-i:nth-child(5){transition-delay:.3s}
+.mm-dim{transition:opacity .4s ease}
+.mm-in:has(.mm-items.sol){grid-template-columns:minmax(0,1fr);padding-top:32px;padding-bottom:28px}
+.mm-in:has(.mm-items.sol)>.mm-ov{display:none}
+.mm-items.sol{gap:8px 40px}
+.mm-items.sol .mm-i b{font-size:24px;font-weight:700;letter-spacing:-.01em;color:#111318}
+.mm-items.sol .mm-i b em{font-style:normal;font-weight:600}
+.mm-items.sol .mm-i{display:flex;flex-direction:column;transition:background .2s,box-shadow .2s}
+.mm-items.sol .mm-t{display:block;color:inherit;text-decoration:none}
+.mm-px{margin:auto 0 0;padding-top:16px;font-size:13px;color:rgba(17,19,24,.55)}
+.mm-px strong{font-size:20px;font-weight:800;letter-spacing:-.02em;color:#111318}
+.mm-cta{align-self:center;width:100%;max-width:340px;margin-top:12px;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:8px;background:#7D7146;color:#fff !important;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(125,113,70,.35),inset 0 1px 0 rgba(255,255,255,.3);transition:background .2s}
+.mm-cta:hover{background:#685E3A}
+.mm-items.sol .mm-i:nth-child(1):hover{background:rgba(140,143,150,.14)}.mm-items.sol .mm-i:nth-child(2):hover{background:rgba(176,151,72,.14)}.mm-items.sol .mm-i:nth-child(3):hover{background:rgba(217,112,126,.13)}
+.mm-items.sol .mm-i:nth-child(1) b em{color:#8C8F96}.mm-items.sol .mm-i:nth-child(2) b em{color:#B09748}.mm-items.sol .mm-i:nth-child(3) b em{color:#D9707E}
+.mm-items.sol .mm-i span{margin-top:10px;font-size:15px}
+.mm-sub{grid-column:1/-1;margin:58px 14px 18px;font-size:15px;font-weight:600;line-height:1.55;text-align:center;color:#5C1622}
+.mm .mm-sub{opacity:0;transform:translateY(-18px);transition:opacity .15s ease,transform .15s ease}
+.mm.on .mm-sub{opacity:1;transform:none;transition:opacity .55s ease .34s,transform .9s cubic-bezier(.16,1,.3,1) .34s}
+body[data-mmsw="1"] .mm{transition:none}
+body[data-mmsw="1"] .mm.on .mm-ov{transition-delay:0s}
+@media (prefers-reduced-motion:reduce){.mm,.mm.on,.mm-dim,.mm .mm-ov,.mm .mm-i{transition:none !important}}
+</style>
+<script>
+{
+const nav=document.querySelector('nav[aria-label=Main]');
+const host=nav&&nav.parentElement&&nav.parentElement.parentElement;
+if(nav&&host){if(getComputedStyle(host).position==='static')host.style.position='relative';
+  const arrow='<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+  const menus=[
+   {ov:['Overview','Assiduous offers 3 packages. Explore the website. Choose the one that suits your current requirements, bandwidth, budget and, most importantly, your corporate finance comprehension. You can step up as your business scales and evolves and as your faith in Assiduous grows.','',''],cls:'sol',items:[
+     ['Base Camp','Start your Assiduous journey by leveraging our purpose-built corporate finance infrastructure. Use it to manage your organisation’s corporate finance requirements, internal communications and interactions with the market. When you’re ready, you can progress to Autopilot.','BaseCamp.html'],
+     ['Autopilot','Next level service on top of the Assiduous infrastructure. Advanced automation powered by the most powerful AI models, setting your corporate finance agenda, forecasting your requirements and orchestrating your workflows to continuously and dynamically position your business to succeed.','Autopilot.html'],
+     ['NeoSponsor','Everything we’ve got. Become a public company early in your lifecycle. Access capital markets without the cost and complexity of traditional approaches, enabled by the Assiduous NeoSponsor. NeoSponsor fully leverages Autopilot Workflows and our Assiduous Infrastructure to deliver a premium public company corporate finance solution.','NeoSponsor.html']]},
+   {ov:['Assiduous launches the NeoSponsor','One platform for governance, cap tables, disclosures and investor relations, built for SMEs on the path to listing.','Read the announcement','Post-Senus-Launch.html'],cls:'co',items:[
+     ['About Assiduous','Our mission to open capital markets to growing SMEs.','About.html'],
+     ['Leadership','Meet the team behind Assiduous.','About.html'],
+     ['Careers','Help build the corporate finance autopilot.','Careers.html'],
+     ['Contact','Talk to our team in Dublin.','Contact.html']]}
+  ];
+  const tops=[...nav.querySelectorAll('.dd > a.navl')];
+  const dim=document.createElement('div');dim.className='mm-dim';document.body.appendChild(dim);
+  const panels=tops.map((t,i)=>{
+    const m=menus[i];if(!m)return null;
+    const p=document.createElement('div');p.className='mm';p.id='mm-'+i;p.setAttribute('role','region');p.setAttribute('aria-label',t.textContent.trim());
+    p.innerHTML='<div class="mm-in"><div class="mm-ov"><b>'+m.ov[0]+'</b><p>'+m.ov[1]+'</p>'+(m.ov[2]?'<a href="'+m.ov[3]+'">'+m.ov[2]+' '+arrow+'</a>':'')+'</div><div class="mm-items '+m.cls+'">'+m.items.map(x=>'<a class="mm-i" href="'+x[2]+'"><b>'+x[0]+'</b><span>'+x[1]+'</span></a>').join('')+'</div></div>';
+    host.appendChild(p);
+    t.setAttribute('aria-expanded','false');t.setAttribute('aria-controls',p.id);
+    return p;
+  });
+  let open=-1;
+  const show=i=>{panels.forEach((p,j)=>{if(!p)return;const on=j===i;p.classList.toggle('on',on);tops[j].classList.toggle('open',on);tops[j].setAttribute('aria-expanded',on?'true':'false')});dim.classList.toggle('on',i>=0);open=i;};
+  tops.forEach((t,i)=>{if(panels[i]){t.setAttribute('href','#menu-'+i);t.setAttribute('role','button');}});
+  document.addEventListener('click',e=>{const t=e.target.closest('nav[aria-label=Main] .dd > a.navl');if(!t)return;const i=tops.indexOf(t);if(i<0||!panels[i])return;e.preventDefault();e.stopImmediatePropagation();show(open===i?-1:i)},true);
+  dim.addEventListener('click',()=>show(-1));
+  panels.forEach(p=>p&&p.addEventListener('click',e=>{const a=e.target.closest('.mm-i');if(!a)return;show(-1);const h=a.getAttribute('href');if(h&&h[0]==='#'){const c=document.querySelector(h);if(c){e.preventDefault();c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1800)}}}));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open>=0){const t=tops[open];show(-1);t.focus()}});
+  document.addEventListener('click',e=>{if(open>=0&&!e.target.closest('.mm')&&!e.target.closest('nav[aria-label=Main]'))show(-1)});
+}
+}
+</script>
+<script>
+{const s=document.querySelector('.mm-items.sol');if(s)s.querySelectorAll('.mm-i b').forEach(b=>{if(!b.querySelector('em')){const n=b.textContent.trim();b.innerHTML='Assiduous <em>'+n+'</em>'}});if(s&&!s.querySelector('.mm-sub')){const p=document.createElement('p');p.className='mm-sub';p.textContent='Explore our 3 packages. Choose the one that suits your current requirements, bandwidth and budget. You can step up as your business scales and your trust in Assiduous grows.';s.appendChild(p)}}
+document.addEventListener('pointerdown',e=>{const d=document.querySelector('.mm-dim');const t=e.target.closest&&e.target.closest('nav[aria-label=Main] .dd > a.navl');document.body.dataset.mmsw=(t&&d&&d.classList.contains('on'))?'1':'0'},true);
+</script>
+<style>
+.mm-items.sol .mm-i:nth-child(2) b em{color:#C42D3C!important}
+.mm-items.sol .mm-i:nth-child(3) b em{color:#7D7146!important}
+.mm-items.sol .mm-i:nth-child(2):hover{background:rgba(196,45,60,.1)!important}
+.mm-items.sol .mm-i:nth-child(3):hover{background:rgba(125,113,70,.14)!important}
+</style>
+<style>
+.mm-in:has(.mm-items.co){grid-template-columns:minmax(0,1fr);padding-top:32px;padding-bottom:32px}
+.mm-in:has(.mm-items.co)>.mm-ov{display:none}
+.mm-items.co{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 28px}
+.mm-items.co .mm-i{display:flex;flex-direction:column}
+.mm-items.co .mm-i b{font-size:22px;font-weight:700;letter-spacing:-.01em;color:#111318}
+.mm-items.co .mm-i span{margin-top:10px;font-size:15px}
+@media (max-width:900px){.mm-items.co{grid-template-columns:minmax(0,1fr)}}
+</style>
+</body>
+</html>
