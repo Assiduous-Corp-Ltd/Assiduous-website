@@ -1,0 +1,45 @@
+/* Small-screen layout shared by every page. The pages use inline styles, hence the !important. */
+
+/* Burger menu (built by small-screens.js). */
+.bm-btn,.bm{display:none}
+@media (max-width:880px){
+  .bm-js div:has(> nav[aria-label=Main]){padding:10px 20px !important;flex-wrap:nowrap !important;justify-content:space-between}
+  .bm-js div:has(> nav[aria-label=Main]) > a img{height:44px !important}
+  .bm-js nav[aria-label=Main],.bm-js nav[aria-label=Main] + div,.bm-js .mm,.bm-js .mm-dim{display:none !important}
+
+  .bm-btn{display:inline-flex;align-items:center;justify-content:center;flex:none;width:48px;height:48px;margin-right:-10px;padding:0;border:0;border-radius:8px;background:none;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .bm-btn:focus-visible,.bm a:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+  .bm-btn i{position:relative;display:block;width:24px;height:16px}
+  .bm-btn i::before,.bm-btn i::after,.bm-btn i b{content:"";position:absolute;left:0;right:0;height:2px;border-radius:1px;background:currentColor;transition:transform .25s ease,opacity .15s ease}
+  .bm-btn i::before{top:0}.bm-btn i b{top:7px}.bm-btn i::after{top:14px}
+  .bm-btn[aria-expanded=true] i::before{transform:translateY(7px) rotate(45deg)}
+  .bm-btn[aria-expanded=true] i::after{transform:translateY(-7px) rotate(-45deg)}
+  .bm-btn[aria-expanded=true] i b{opacity:0}
+
+  .bm-open{overflow:hidden}
+  .bm-open .bm-host{background:#2A2B2E !important}
+  .bm-open .bm{display:block}
+  .bm{position:absolute;left:0;right:0;top:100%;z-index:40;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;padding:4px 20px 28px;background:#2A2B2E;border-top:1px solid rgba(255,255,255,.12);box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+  .bm a{display:flex;align-items:center;min-height:44px;color:rgba(255,255,255,.85);font-size:16px;font-weight:500;text-decoration:none}
+  .bm a:hover{color:#fff}
+  .bm a.bm-top{min-height:52px;color:#fff;font-size:18px;font-weight:600}
+  .bm section{padding:10px 0;border-block:1px solid rgba(255,255,255,.12)}
+  .bm section p{margin:6px 0 2px;font-size:13px;font-weight:600;color:rgba(255,255,255,.6)}
+  .bm a.bm-login{justify-content:center;margin-top:20px;min-height:52px;border-radius:8px;background:#7D7146;color:#fff;font-weight:700}
+}
+@media (prefers-reduced-motion:reduce){.bm-btn i::before,.bm-btn i::after,.bm-btn i b{transition:none}}
+
+/* One-line intros may wrap. */
+@media (max-width:900px){
+  p[style*="white-space: nowrap"]{white-space:normal !important}
+}
+
+/* Long web addresses in the legal pages. */
+.lgl a{overflow-wrap:anywhere}
+
+/* Card grids, the investor switch and the investor panel are wider than the smallest phones. */
+@media (max-width:380px){
+  [style*="auto-fit, minmax(3"],[style*="auto-fit, minmax(2"]{grid-template-columns:minmax(0,1fr) !important}
+  .iv-seg button{min-width:0 !important;padding-inline:14px !important}
+  .iv-qa h2,.iv-qa p{white-space:normal !important}
+}
